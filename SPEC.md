@@ -353,7 +353,7 @@ Each task ends with: `npm test && npm run lint && npm run build` passing, then c
 - [x] 1.8 Runner (core / client / grade) + `tests/game.test.ts` (levels, streaks, runner, friendly errors, no network).
 - [x] 1.9 `/learn` map and `/learn/[slug]` lesson player; `saveProgress` with server-side XP.
 - [x] 1.10 Landing page.
-- [ ] 1.11 Playwright e2e: parent dev-login → onboarding → add student → student wrong PIN (fields
+- [x] 1.11 Playwright e2e: parent dev-login → onboarding → add student → student wrong PIN (fields
       kept) → right PIN → finish "Hello, World" (wrong predict, failing run, hint, infinite loop
       times out, pass) → completion shows +50 XP → locked lesson redirects → dashboard shows 1/13.
       Also screenshot a phone viewport.
