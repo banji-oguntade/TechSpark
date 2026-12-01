@@ -88,6 +88,21 @@ body {
   cursor: not-allowed;
 }
 
+@keyframes pop-in {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.35s ease;
+}
+
 .btn:focus-visible,
 .input:focus-visible,
 a:focus-visible,
