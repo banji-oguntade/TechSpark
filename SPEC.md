@@ -346,7 +346,7 @@ Each task ends with: `npm test && npm run lint && npm run build` passing, then c
 - [x] 1.2 Prisma schema + first migration; `src/lib/db.ts` singleton.
 - [x] 1.3 Auth.js (Google, optional Microsoft, dev login), `/signin`, `/onboarding`, `requireAdult`.
 - [x] 1.4 Dashboard: classrooms, create class, add student (consent), student table.
-- [ ] 1.5 Student detail page: stats, per-lesson status, reset PIN, delete.
+- [x] 1.5 Student detail page: stats, per-lesson status, reset PIN, delete.
 - [ ] 1.6 Student cookie session, `/student` login with lockout, sign out.
 - [ ] 1.7 Content types + Units 1–3 (13 lessons) + `tests/content.test.ts` (every solution passes
       its tests; every starter does **not**).
