@@ -343,7 +343,7 @@ Each task ends with: `npm test && npm run lint && npm run build` passing, then c
 
 ### Phase 1: MVP
 - [x] 1.1 Scaffold Next.js + Tailwind v4 + ESLint; design tokens; layout; Logo; README.
-- [ ] 1.2 Prisma schema + first migration; `src/lib/db.ts` singleton.
+- [x] 1.2 Prisma schema + first migration; `src/lib/db.ts` singleton.
 - [ ] 1.3 Auth.js (Google, optional Microsoft, dev login), `/signin`, `/onboarding`, `requireAdult`.
 - [ ] 1.4 Dashboard: classrooms, create class, add student (consent), student table.
 - [ ] 1.5 Student detail page: stats, per-lesson status, reset PIN, delete.

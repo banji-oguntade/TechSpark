@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdultRole {
+  PARENT
+  TEACHER
+}
+
+enum ClassroomKind {
+  FAMILY
+  CLASS
+}
+
+enum ProgressStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+  role          AdultRole?
+  classrooms    Classroom[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Classroom {
+  id        String        @id @default(cuid())
+  name      String
+  code      String        @unique
+  kind      ClassroomKind
+  ownerId   String
+  owner     User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  students  Student[]
+  createdAt DateTime      @default(now())
+}
+
+model Student {
+  id            String           @id @default(cuid())
+  nickname      String
+  username      String
+  pinHash       String
+  avatar        String           @default("spark")
+  classroomId   String
+  classroom     Classroom        @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  consentAt     DateTime
+  consentById   String
+  consentType   String
+  xp            Int              @default(0)
+  streakCount   Int              @default(0)
+  lastActiveDay String?
+  failedLogins  Int              @default(0)
+  lockedUntil   DateTime?
+  createdAt     DateTime         @default(now())
+  progress      LessonProgress[]
+  submissions   Submission[]
+
+  @@unique([classroomId, username])
+}
+
+model LessonProgress {
+  id          String         @id @default(cuid())
+  studentId   String
+  student     Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonSlug  String
+  status      ProgressStatus @default(IN_PROGRESS)
+  stepIndex   Int            @default(0)
+  attempts    Int            @default(0)
+  xpEarned    Int            @default(0)
+  startedAt   DateTime       @default(now())
+  completedAt DateTime?
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([studentId, lessonSlug])
+}
+
+model Submission {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonSlug String
+  stepId     String
+  code       String   @db.Text
+  passed     Boolean
+  createdAt  DateTime @default(now())
+
+  @@index([studentId, lessonSlug])
+}
