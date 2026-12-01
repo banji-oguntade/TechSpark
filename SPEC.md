@@ -348,7 +348,7 @@ Each task ends with: `npm test && npm run lint && npm run build` passing, then c
 - [x] 1.4 Dashboard: classrooms, create class, add student (consent), student table.
 - [x] 1.5 Student detail page: stats, per-lesson status, reset PIN, delete.
 - [x] 1.6 Student cookie session, `/student` login with lockout, sign out.
-- [ ] 1.7 Content types + Units 1–3 (13 lessons) + `tests/content.test.ts` (every solution passes
+- [x] 1.7 Content types + Units 1–3 (13 lessons) + `tests/content.test.ts` (every solution passes
       its tests; every starter does **not**).
 - [ ] 1.8 Runner (core / client / grade) + `tests/game.test.ts` (levels, streaks, runner, friendly errors, no network).
 - [ ] 1.9 `/learn` map and `/learn/[slug]` lesson player; `saveProgress` with server-side XP.
