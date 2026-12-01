@@ -88,6 +88,11 @@ export default async function SignInPage({
             I am a student
           </Link>
         </p>
+        <p className="mt-3 text-sm text-muted">
+          <Link href="/privacy" className="underline">
+            Privacy
+          </Link>
+        </p>
       </section>
     </main>
   );

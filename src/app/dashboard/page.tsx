@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signOutAdult } from "@/app/actions/adult";
 import { AddStudentForm } from "@/components/AddStudentForm";
+import { DeleteAccountButton } from "@/components/DeleteAccountButton";
 import { Avatar } from "@/components/Avatar";
 import { CreateClassForm } from "@/components/CreateClassForm";
 import { Logo } from "@/components/Logo";
@@ -133,6 +134,16 @@ export default async function DashboardPage() {
           </section>
         ))}
       </div>
+
+      <section className="card mt-8">
+        <h2 className="text-lg font-semibold">Delete my account</h2>
+        <p className="mt-2 text-sm text-muted">
+          This permanently removes your login, your classes, and every student in them.
+        </p>
+        <div className="mt-3">
+          <DeleteAccountButton />
+        </div>
+      </section>
     </main>
   );
 }

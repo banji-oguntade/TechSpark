@@ -99,7 +99,12 @@ export default function HomePage() {
         </p>
       </section>
 
-      <footer className="mt-10 pb-8 text-sm text-muted">TechSpark</footer>
+      <footer className="mt-10 flex flex-wrap gap-4 pb-8 text-sm text-muted">
+        <span>TechSpark</span>
+        <Link href="/privacy" className="underline">
+          Privacy
+        </Link>
+      </footer>
     </main>
   );
 }
