@@ -351,7 +351,7 @@ Each task ends with: `npm test && npm run lint && npm run build` passing, then c
 - [x] 1.7 Content types + Units 1–3 (13 lessons) + `tests/content.test.ts` (every solution passes
       its tests; every starter does **not**).
 - [x] 1.8 Runner (core / client / grade) + `tests/game.test.ts` (levels, streaks, runner, friendly errors, no network).
-- [ ] 1.9 `/learn` map and `/learn/[slug]` lesson player; `saveProgress` with server-side XP.
+- [x] 1.9 `/learn` map and `/learn/[slug]` lesson player; `saveProgress` with server-side XP.
 - [ ] 1.10 Landing page.
 - [ ] 1.11 Playwright e2e: parent dev-login → onboarding → add student → student wrong PIN (fields
       kept) → right PIN → finish "Hello, World" (wrong predict, failing run, hint, infinite loop
