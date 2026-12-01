@@ -164,6 +164,12 @@ export async function resetPin(_prev: ActionState, formData: FormData): Promise<
   return { message: "PIN updated. Failed tries were cleared." };
 }
 
+export async function deleteMyAccount() {
+  const user = await requireAdult();
+  await db.user.delete({ where: { id: user.id } });
+  await signOut({ redirectTo: "/" });
+}
+
 export async function deleteStudent(formData: FormData) {
   const user = await requireAdult();
   const id = String(formData.get("id") ?? "");

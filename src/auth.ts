@@ -4,7 +4,11 @@ import type { Provider } from "next-auth/providers";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import MicrosoftEntraID from "next-auth/providers/microsoft-entra-id";
+import { devLoginEnabled, productionAuthError } from "@/lib/auth-env";
 import { db } from "@/lib/db";
+
+const authProblem = productionAuthError(process.env);
+if (authProblem) throw new Error(authProblem);
 
 const providers: Provider[] = [];
 
@@ -27,7 +31,7 @@ if (process.env.AUTH_MICROSOFT_ENTRA_ID_ID && process.env.AUTH_MICROSOFT_ENTRA_I
   );
 }
 
-if (process.env.AUTH_DEV_LOGIN === "true" && process.env.NODE_ENV !== "production") {
+if (devLoginEnabled(process.env)) {
   providers.push(
     Credentials({
       id: "dev",
